@@ -1,0 +1,26 @@
+# Entorno virtual
+.venv/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# La base vectorial (chroma_db/) SÍ se versiona: el despliegue la necesita ya indexada.
+
+# Archivos de caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Configuración local del entorno de desarrollo
+.claude/
+
+# Ficheros pendientes de tirar (material de la evaluación final, fuera del Lab 3)
+_papelera/

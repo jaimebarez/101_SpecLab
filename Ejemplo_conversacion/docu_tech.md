@@ -2,104 +2,108 @@
 
 ## 1. Contexto y restricciones
 
-compartiendoapuntes es una plataforma web para que estudiantes compartan y organicen apuntes en grupos con visibilidad publica o privada, chat grupal, notificaciones in-app y limite de almacenamiento de 1 GB por grupo. El sistema debe operar bajo una arquitectura de interfaz y API separadas, utilizando contenedores Docker orquestados con Docker Compose para despliegue en servidor VPS o cloud. Se restringe la carga de trabajo en el servidor de aplicaciones delegando la subida directa de archivos a almacenamiento de objetos mediante URLs prefirmadas una vez verificada la cuota en base de datos.
+Plataforma web gratuita dirigida exclusivamente a la compraventa de viviendas entre particulares en España, sin intermediación de agencias inmobiliarias. El sistema debe permitir la publicación de inmuebles categorizados geográficamente por ciudad y barrio, el registro con activación mediante enlace por correo electrónico y la comunicación privada mediante mensajería interna que mantenga ocultos los datos personales (teléfono y correo) de compradores y vendedores. Como restricciones técnicas definidas, el backend se implementará en Python con Flask y base de datos PostgreSQL, la interfaz se renderizará en el servidor con plantillas Jinja2 evitando frameworks de JavaScript independientes, la actualización del chat se basará en sondeo periódico con JavaScript sencillo (sin WebSockets), el correo transaccional se delegará en un servicio externo como SendGrid vía SMTP, y los archivos multimedia se guardarán localmente en un volumen de Docker generando miniaturas al cargarse.
 
 ## 2. Tecnologías seleccionadas
 
-### React
+### Flask
 
 **Estado:** confirmada.
 
-**Función:** Capa de interfaz de usuario interactiva para gestion de carpetas, visualizacion de apuntes, mensajeria de chat y recepcion de notificaciones.
+**Función:** Framework web de backend para la gestión de rutas, vistas, lógica de dominio y renderizado de respuestas.
 
-**Justificación:** Permite estructurar componentes reutilizables con gestion de estado y actualizacion reactiva ante eventos frecuentes en cliente, manteniendo la interfaz desacoplada de la logica del servidor.
-
-### Node.js
-
-**Estado:** confirmada.
-
-**Función:** Servidor de aplicaciones y backend de API para autenticacion, autorizacion de accesos, logica de grupos, emision de URLs prefirmadas y gestion de sockets.
-
-**Justificación:** Centraliza la exposicion de contratos de API REST, gestiona la sesion con tokens y aloja el servidor de WebSockets para coordinacion en tiempo real.
+**Justificación:** Especificado por el usuario como base tecnológica. Proporciona un núcleo ligero y desacoplado para estructurar la aplicación y orquestar el acceso a datos y plantillas.
 
 ### PostgreSQL
 
 **Estado:** confirmada.
 
-**Función:** Base de datos relacional para usuarios, pertenencia a grupos, estructura de carpetas, metadatos de archivos, mensajes y calculo de cuota de almacenamiento.
+**Función:** Sistema de gestión de bases de datos relacional para el almacenamiento de usuarios, anuncios geolocalizados y mensajes.
 
-**Justificación:** Actua como fuente de referencia transaccional y consistente para validar permisos, membresias y el limite acumulado de 1 GB antes de permitir cargas de archivos.
+**Justificación:** Requerido explícitamente en las preferencias del usuario para la persistencia del sistema.
 
-### MinIO
-
-**Estado:** confirmada.
-
-**Función:** Almacenamiento de objetos compatible con API S3 para archivos academicos (PDF, imagenes y documentos).
-
-**Justificación:** Permite almacenar documentos desacoplados del sistema de archivos del backend y soporta recepcion directa de archivos desde el cliente mediante URLs prefirmadas.
-
-### Socket.io
+### Jinja2
 
 **Estado:** confirmada.
 
-**Función:** Gestion de canales bidireccionales por WebSockets para el chat interno y envio de alertas in-app.
+**Función:** Motor de plantillas del lado del servidor para generar la interfaz de usuario.
 
-**Justificación:** Provee comunicacion en tiempo real y gestion de salas por grupo para la distribucion instantanea de mensajes e indicadores de actividad.
+**Justificación:** Seleccionado por el usuario para renderizar las vistas directamente desde Flask sin depender de frameworks de frontend adicionales.
 
-### JWT y cookies HttpOnly con Google OAuth 2.0
-
-**Estado:** confirmada.
-
-**Función:** Mecanismo de autenticacion con credenciales locales o Google Sign-In, emitiendo Access Tokens de corta duracion y Refresh Tokens seguros.
-
-**Justificación:** Resuelve la autenticacion hibrida protegiendo la persistencia de sesion en el cliente frente a accesos no autorizados sin exponer secretos.
-
-### Docker y Docker Compose
+### JavaScript nativo (Fetch API)
 
 **Estado:** confirmada.
 
-**Función:** Empaquetado en contenedores y orquestacion de servicios (React, Node.js, PostgreSQL y MinIO) en VPS o entorno cloud.
+**Función:** Ejecución de sondeos periódicos asíncronos para refrescar los mensajes del chat interno.
 
-**Justificación:** Garantiza paridad entre entornos de desarrollo y produccion, aislando dependencias y simplificando el despliegue del conjunto de servicios.
+**Justificación:** Solicitado por el usuario para evitar la complejidad operativa de WebSockets manteniendo actualizada la conversación mediante consultas HTTP periódicas.
 
-### ORM o Query Builder (e.g., Prisma, Drizzle, TypeORM o pg/Kysely)
+### SendGrid (vía SMTP)
+
+**Estado:** confirmada.
+
+**Función:** Proveedor externo para el envío de correos transaccionales con enlaces de activación de cuenta.
+
+**Justificación:** Definido por el usuario para resolver la entrega de correos electrónicos de registro sin necesidad de administrar un servidor de correo dedicado.
+
+### Docker (Volúmenes)
+
+**Estado:** confirmada.
+
+**Función:** Contenerización y almacenamiento persistente en disco de las fotografías e imágenes de inmuebles.
+
+**Justificación:** Establecido por el usuario para desacoplar el almacenamiento de ficheros binarios de la base de datos, persistiendo únicamente las rutas.
+
+### Servidor WSGI de producción
+
+**Estado:** recomendada.
+
+**Función:** Servidor de aplicaciones para ejecutar la plataforma Flask en entorno productivo.
+
+**Justificación:** El documento técnico de Flask señala taxativamente que el servidor de desarrollo no debe utilizarse en entornos de producción y requiere un servidor WSGI.
+
+### Biblioteca de procesamiento de imágenes para miniaturas
 
 **Estado:** pendiente.
 
-**Función:** Capa de acceso y modelado de datos sobre PostgreSQL.
+**Función:** Generación automática de versiones reducidas de las imágenes cargadas por los vendedores.
 
-**Justificación:** Necesario para tipado y operaciones sobre la base de datos relacional, pero su seleccion especifica no ha sido formalizada.
+**Justificación:** El usuario exige generar miniaturas al subir las fotos de los inmuebles, pero no ha definido qué biblioteca de Python se empleará para dicho procesado.
 
-### Proxy inverso (NGINX, Traefik o Caddy)
+### Extensión/ORM de persistencia y migraciones en Flask
 
 **Estado:** pendiente.
 
-**Función:** Terminacion TLS/SSL, gestion de certificados Let's Encrypt y enrutamiento perimetral hacia contenedores.
+**Función:** Capa de abstracción de datos y gestión de versiones de esquema en PostgreSQL.
 
-**Justificación:** Requerido para exposicion segura a internet de servicios web y sockets, pendiente de eleccion final de herramienta.
+**Justificación:** Flask no integra capa de base de datos en su núcleo; es necesario determinar la extensión o biblioteca adecuada para modelar datos y aplicar migraciones seguras.
 
-## 3. Organización e integración de componentes
+## 3. Organización e integración
 
-La arquitectura sigue el patron de interfaz y API separadas. React gestiona la vista de usuario y se comunica con la API de Node.js mediante llamadas HTTP para operaciones CRUD de grupos, carpetas y autenticacion. Node.js valida la identidad mediante JWT y comprueba en PostgreSQL que el grupo no exceda la cuota de 1 GB antes de generar una Presigned URL de MinIO; con dicha URL, el cliente React realiza la carga directa a MinIO sin saturar el backend. En paralelo, Socket.io mantiene una conexion bidireccional sobre WebSockets entre el navegador y Node.js para transmitir eventos de chat y senales de notificaciones in-app organizadas por identificador de grupo. Toda la infraestructura se ejecuta en servicios desacoplados definidos en Docker Compose.
+La aplicación seguirá un modelo arquitectónico monolítico modular basado en Flask. El backend gestionará la autenticación, la lógica de negocio y el renderizado de páginas mediante Jinja2. La persistencia relacional residirá en PostgreSQL, mientras que el contenido estático e imágenes subidas se alojarán en volúmenes Docker montados en el servidor, guardando en la base de datos exclusivamente las rutas relativas. La mensajería interna funcionará a través de endpoints HTTP ligeros consumidos por scripts en JavaScript sencillo en el navegador mediante peticiones fetch periódicas. La verificación de cuentas se integrará delegando el envío de enlaces seguros a través de la pasarela SMTP de SendGrid. Las autorizaciones se verificarán en cada punto de acceso del servidor para impedir la divulgación de correos electrónicos o teléfonos entre las partes.
 
 ## 4. Reglas de desarrollo
 
-- El servidor debe validar de forma estricta las entradas, permisos y la cuota de almacenamiento disponible antes de autorizar cualquier operacion, sin confiar en validaciones exclusivas de la interfaz React.
-- Las credenciales privadas, secretos de JWT y claves de acceso de MinIO no deben exponerse en el codigo enviado al navegador del cliente.
-- Las llamadas de subida a MinIO deben realizarse mediante URLs prefirmadas generadas tras verificar que el archivo a subir no exceda el cupo maximo de 1 GB por grupo.
-- El renderizado de componentes en React debe mantenerse sin efectos secundarios directos sobre props o estado, manejando explicitamente estados de carga, error y respuestas vacias.
-- La comunicacion y contratos entre cliente y API deben definir identificadores, politicas de error consistentes y tratamiento de desconexiones o reintentos.
-- Cada componente debe mantener una responsabilidad delimitada asignando una unica fuente de referencia para cada dato y documentando decisiones clave mediante registros de decision arquitectonica (ADR).
+- Separar estrictamente las funciones del dominio de negocio respecto a las rutas y las plantillas Jinja2.
+- El servidor de desarrollo de Flask no debe utilizarse en entornos de producción; debe desplegarse tras un servidor WSGI compatible.
+- No almacenar contraseñas en texto claro; emplear funciones de hash con salt según las directrices de seguridad.
+- Comprobar la autorización y la pertenencia de los recursos en el servidor para cada operación protegida, independientemente de los controles en la interfaz.
+- Validar rigurosamente todas las entradas en el servidor antes de incorporarlas a consultas o procesamientos de ficheros.
+- Mantener secretos de configuración, claves de API y credenciales SMTP fuera del repositorio de código, diferenciando entornos de desarrollo y producción.
+- Al implementar el sondeo periódico con Fetch API, verificar el código de estado HTTP de cada respuesta y gestionar explícitamente los estados de carga, desconexión y error.
+- Garantizar la privacidad eliminando u omitiendo los campos de teléfono y correo electrónico en las respuestas públicas de fichas de anuncios y del chat.
 
-## 5. Fuentes y decisiones pendientes
+## 5. Fuentes utilizadas
 
-- **03_frontend/react.md:** Guia de adopcion de React para interfaces interactivas, separacion de presentacion y servicios, reglas de estado y obligacion de validar permisos en el backend protegiendo credenciales.
-- **10_seleccion_e_integracion/combinaciones_tecnologicas_y_criterios_de_integracion.md:** Criterios para la integracion de interfaz y API separadas, gestion de dependencias operativas, definicion de contratos claros y adopcion de registros ADR.
-- **10_seleccion_e_integracion/requisitos_no_funcionales_y_decisiones_tecnicas.md:** Directrices para documentar requisitos no funcionales, compromisos de diseno, balance entre calidad y coste operativo, e identificacion formal de decisiones pendientes.
+- `02_backend/flask.md`: Definición del rol de Flask como microframework WSGI, necesidad de servidor de producción, uso de plantillas y separación de dominio y rutas.
+- `06_apis_y_comunicacion/integracion_frontend_backend.md`: Pautas de integración entre vistas y endpoints, viabilidad de consultas periódicas frente a comunicación continua y manejo de la API Fetch.
+- `08_seguridad/seguridad_web_autenticacion_y_autorizacion.md`: Criterios de verificación de identidad, almacenamiento seguro de credenciales con funciones de hash y salt, gestión de sesiones y control de acceso por recurso.
+- `10_seleccion_e_integracion/requisitos_no_funcionales_y_decisiones_tecnicas.md`: Justificación de compromisos técnicos, trazabilidad de requisitos y documentación de decisiones técnicas.
 
-**Decisiones pendientes**
+## 6. Decisiones pendientes
 
-- Seleccion del ORM o query builder especifico para Node.js y PostgreSQL (evaluar entre Prisma, Drizzle, TypeORM o pg/Kysely).
-- Definicion e implementacion de la estrategia de copias de seguridad (backups) periodicas y automatizadas para los volumenes persistentes de PostgreSQL y MinIO.
-- Eleccion y configuracion del proxy inverso / balanceador de carga perimetral (NGINX, Traefik o Caddy) encargado de la terminacion TLS/SSL y renovacion de certificados Let's Encrypt.
-- Definicion formal de politicas de reintentos, tiempos de expiracion y mecanismo de confirmacion tras completar la subida directa a MinIO con URL prefirmada.
+- Seleccionar la herramienta o biblioteca específica de Python para el redimensionamiento y generación de miniaturas de imágenes.
+- Definir el ORM o biblioteca de acceso a datos y la herramienta de gestión de migraciones para PostgreSQL dentro del ecosistema Flask.
+- Fijar el servidor WSGI específico (como Gunicorn) y la configuración del proxy inverso para el despliegue en producción.
+- Determinar el intervalo temporal óptimo del sondeo periódico de JavaScript para equilibrar la inmediatez del chat con la carga sobre el servidor Flask.
+- Definir el mecanismo de caducidad y formato criptográfico de los tokens de verificación de cuenta enviados por correo.

@@ -1,0 +1,74 @@
+[project]
+name            = "101-speclab"
+version         = "0.11.1"
+description     = "Asistente conversacional para definir productos de software (PRD y Documento Técnico) con RAG"
+readme          = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies    = [
+    "chromadb~=1.5.9",                # Base vectorial persistente donde se almacenan los documentos indexados.
+    "langchain-chroma~=1.1.0",        # Adaptador LangChain para consultar y gestionar la colección Chroma.
+    "langchain-core~=1.6.12",         # Tipos y abstracciones centrales de LangChain para mensajes, documentos y prompts.
+    "langchain-google-genai~=4.4.2",  # Integración con modelos y embeddings de Google Generative AI.
+    "unstructured[md]~=0.27.36",      # Interpreta los Markdown del corpus al indexar (`partition_md`); `[md]` añade el soporte de Markdown.
+    "pydantic~=2.14.2",               # Define y valida las estructuras de los resultados generados.
+    "streamlit~=1.49",                # Interfaz web; actualizaciones compatibles dentro de la serie 1.x.
+    "en-core-web-sm",                 # Modelo de spaCy que unstructured necesita; sin él lo descarga al indexar (ver [tool.uv.sources]).
+    "google-genai~=2.34",             # SDK de Google: errores.py importa sus excepciones directamente.
+]
+
+[tool.uv]
+# Ningún grupo de dependencias se instala por defecto: `uv sync` (y el despliegue en Streamlit
+# Cloud) instala solo lo necesario para la app. Para las pruebas: `uv run --group dev pytest`.
+default-groups = []
+# Asegura la compatibilidad con macOS Intel (x86_64) y genera sus marcadores de resolución.
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+# Evita compilaciones problemáticas de paquetes nativos: usa únicamente distribuciones binarias compatibles.
+no-build-package = [
+    "bcrypt",       # Hash seguro de contraseñas; aparece como dependencia transitiva de chromadb.
+    "cryptography", # Biblioteca de cifrado y firmas; google-auth la usa para autenticación segura con langchain-google-genai.
+    "llvmlite",     # Interfaz Python para LLVM, infraestructura que convierte código a binario optimizado; lo trae Numba vía unstructured.
+    "numba",        # Compilador JIT de Python que usa LLVM para acelerar cálculos; aparece como dependencia transitiva de unstructured.
+]
+
+[tool.uv.sources]
+# Mismo wheel y versión que fija unstructured (nlp/tokenize.py); uv.lock guarda su hash.
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[dependency-groups]
+# Solo desarrollo (no se instala por defecto, ver `default-groups`).
+dev = [
+    "black==26.12.0",
+    "pytest>=9.2.0",  # Pruebas automáticas de tests/.
+    "ruff==0.17.6",
+]
+
+[tool.pytest.ini_options]
+# Los tests de integración llaman a la API real de Google: solo se ejecutan si se piden con
+# `uv run --group dev pytest -m integracion` (un -m en la terminal anula este).
+addopts = '-m "not integracion"'
+pythonpath = ["."]  # La raíz, para importar speclab y scripts sin tocar sys.path.
+markers = [
+    "integracion: llama a la API real de Google con GOOGLE_API_KEY (de .env o del entorno)",
+]
+
+[tool.black]
+# Formato del código (indentación, saltos, comillas): `uv run --group dev black .`
+line-length = 120
+target-version = ["py312"]
+extend-exclude = "_papelera"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["_papelera"]
+
+[tool.ruff.lint]
+# Errores de estilo y de código (E, W, F) y orden de los imports (I), compatible con black:
+# `uv run --group dev ruff check --fix .`
+select = ["E", "W", "F", "I"]
+
+[tool.ruff.lint.isort]
+# Módulos propios: el paquete de la app, los scripts y los auxiliares de tests/.
+known-first-party = ["speclab", "scripts", "conftest", "dobles"]

@@ -1,180 +1,123 @@
-# Ejemplo de conversación con SpecLab — compartiendoapuntes
+# Ejemplo de conversación con SpecLab — compraventa de pisos
 
-## PRD
+*Generado con SpecLab v0.11.1 (gemini-flash-latest) el 2026-12-21 con `uv run python -m scripts.generar_ejemplo`. El primer mensaje de cada fase y la ficha del usuario están en `mensajes_usuario.md`; las demás respuestas del usuario las genera un segundo Gemini y el resto, la aplicación.*
+
+## Definición del producto
 
 > **🤖 SpecLab**
 >
-> Soy SpecLab. Cuéntame qué aplicación quieres crear.
+> Soy SpecLab, tu asistente para definir productos de software. Cuéntame qué aplicación quieres crear.
 
 > **👤 Usuario**
 >
-> Quiero hacer una aplicación web llamada "compartiendoapuntes" que permita a grupos de estudiantes compartir sus apuntes y materiales de clases en una plataforma única. Cada grupo será creado por un usuario que tendrá permisos de administración de ese grupo y que podrá invitar a otros usuarios previamente registrados en "compartiendoapuntes.com" por medio de un enlace de invitación.
+> Quiero crear una aplicación web de compraventa de pisos entre particulares, sin inmobiliarias de por medio. Los vendedores publican su anuncio y los compradores los encuentran y contactan directamente con ellos.
 
 > **🤖 SpecLab**
 >
-> ¿Qué modalidad y formato para compartir materiales y apuntes debe contemplar el alcance del MVP?
+> Dado que el valor principal es evitar intermediarios, ¿habéis pensado en algún mecanismo específico de verificación para asegurar que quien publica es realmente un propietario particular y no una agencia encubierta?
 
 > **👤 Usuario**
 >
-> Subida y almacenamiento directo de archivos (PDF, imágenes, documentos de texto) organizados por carpetas o asignaturas dentro de cada grupo.
+> Por ahora no incluiremos comprobaciones de propiedad ni trámites complejos; bastará con verificar la cuenta mediante un enlace por correo electrónico. Queremos mantener el proceso de registro lo más sencillo y accesible posible.
 
 > **🤖 SpecLab**
 >
-> ¿Qué nivel de permisos y moderación tendrán los miembros invitados para gestionar y subir materiales dentro de un grupo?
+> ¿Cómo tenéis previsto que sea el contacto entre comprador y vendedor: a través de un sistema de mensajería interna en la propia plataforma o mostrando directamente los datos de contacto (teléfono o correo) del propietario?
 
 > **👤 Usuario**
 >
-> A) Colaborativo estándar: Cualquier miembro puede subir archivos y crear carpetas; solo el autor del archivo o el administrador del grupo pueden editarlos o eliminarlos.
+> Será a través de un chat interno en la propia plataforma, sin mostrar el teléfono ni el correo de nadie. Para poder escribir en ese chat, el comprador tendrá que estar registrado.
 
 > **🤖 SpecLab**
 >
-> ¿Qué nivel de interacción y colaboración se incluirá en torno a los materiales compartidos para el MVP?
+> ¿El alcance de la plataforma terminará en el contacto por el chat para que ellos gestionen la compraventa por su cuenta, o tenéis pensado incluir alguna funcionalidad para realizar ofertas formales, reservas o gestión de documentos?
 
 > **👤 Usuario**
 >
-> Cada grupo tendrá un chat donde podrán conversar y resolver sus dudas. El chat es privado y solo pueden comentar los integrantes del grupo
+> El alcance termina en el chat, sin gestión de ofertas formales, reservas ni trámites documentales. A partir de esa conversación, comprador y vendedor gestionan la compraventa totalmente por su cuenta.
 
 > **🤖 SpecLab**
 >
-> ¿Cómo funcionará el acceso a un grupo cuando un usuario utiliza el enlace de invitación?
+> ¿El servicio será totalmente gratuito para ambas partes o tenéis previsto algún modelo de monetización (por ejemplo, cobro por publicar el anuncio, suscripciones o anuncios destacados)?
 
 > **👤 Usuario**
 >
-> A: Acceso directo: Cualquier usuario registrado que haga clic en el enlace se une de inmediato al grupo sin requerir aprobación adicional.
+> Será completamente gratuito para ambas partes. Por ahora no contemplamos ningún modelo de pago ni opciones de anuncios destacados.
 
 > **🤖 SpecLab**
 >
-> ¿Cuál será la política de visibilidad y descubrimiento de los grupos dentro de la plataforma para el MVP?
+> ¿El lanzamiento estará enfocado a un ámbito geográfico específico (por ejemplo, solo España o alguna comunidad o ciudad concreta) o estará abierto sin límites territoriales?
 
 > **👤 Usuario**
 >
-> Configurable por el creador: el administrador decide al crear el grupo si este es público (visible en un buscador/directorio) o privado (oculto y solo accesible por enlace).
+> El lanzamiento estará enfocado a nivel nacional en España, organizando los anuncios por ciudad y barrio.
 
 > **🤖 SpecLab**
 >
-> ¿Qué restricciones de tamaño o cuota de almacenamiento se aplicarán a la subida de archivos dentro de los grupos para el MVP?
+> Aquí tienes el resumen del producto con lo definido hasta el momento:
+>
+> **Confirmado**
+> * **Tipo de producto:** Aplicación web para la compraventa de pisos exclusivamente entre particulares, sin intermediación de agencias.
+> * **Ámbito geográfico:** Nivel nacional (España), con organización de los inmuebles por ciudad y barrio.
+> * **Registro y verificación:** Acceso sencillo mediante verificación de cuenta a través de un enlace por correo electrónico, sin trámites ni validaciones de títulos de propiedad.
+> * **Contacto y privacidad:** Chat interno dentro de la plataforma; no se muestran teléfonos ni correos personales. El comprador debe estar registrado para iniciar una conversación.
+> * **Límite del alcance:** El servicio concluye en la comunicación por el chat. Las partes gestionan por su cuenta cualquier oferta formal, reserva o trámite legal/documental.
+> * **Modelo de negocio:** Servicio 100 % gratuito tanto para compradores como para vendedores, sin opciones de pago ni anuncios destacados.
+>
+> **Pendiente**
+> * Campos y filtros específicos del buscador (rango de precios, superficie, número de habitaciones, etc.).
+> * Requisitos y límites de contenido multimedia en los anuncios (número de fotos, formatos, planos).
+> * Herramientas de moderación o sistema de reporte por parte de los usuarios para avisar de agencias encubiertas o anuncios sospechosos.
+> * Política de vigencia, renovación o desactivación de anuncios inactivos o vendidos.
+>
+> Ya disponemos de una base sólida para definir el producto. Si estás conforme, puedes pulsar el botón **«Generar PRD»** de la aplicación.
+
+## Preferencias técnicas
+
+> **🤖 SpecLab**
+>
+> He generado el PRD. Ahora cuéntame tus preferencias o restricciones técnicas (tecnologías, despliegue, equipo…). Cuando quieras, pulsa «Generar documento técnico».
 
 > **👤 Usuario**
 >
-> Cuota fija de almacenamiento por grupo (ej. 1 GB máximo acumulado por grupo) con bloqueo de subidas al alcanzar el límite.
+> Quiero un backend en Python con Flask y una base de datos PostgreSQL.
 
 > **🤖 SpecLab**
 >
-> ¿Qué métodos de registro e inicio de sesión estarán disponibles para los usuarios en el MVP?
+> ¿Tenéis pensado desarrollar el frontend mediante renderizado del lado del servidor (por ejemplo, con plantillas Jinja integradas en Flask) o preferís una aplicación independiente (como React o Vue) que consuma una API?
 
 > **👤 Usuario**
 >
-> Registro tradicional con correo y contraseña junto con inicio de sesión rápido con Google (Google Sign-In).
+> Preferimos renderizar la interfaz directamente desde Flask usando plantillas Jinja2, sin recurrir a un framework de JavaScript independiente.
 
 > **🤖 SpecLab**
 >
-> ¿Qué sistema de notificaciones o alertas se implementará en el MVP para avisar sobre nuevos mensajes en el chat o archivos subidos?
+> Para el funcionamiento del chat interno dentro de esta arquitectura con Jinja2, ¿tenéis alguna preferencia sobre cómo gestionar el envío y recepción de mensajes (por ejemplo, comunicación en tiempo real con WebSockets mediante Flask-SocketIO, sondeo periódico con AJAX o algún servicio externo)?
 
 > **👤 Usuario**
 >
-> Notificaciones in-app: un indicador visual (campana o badge) que muestra novedades no leídas dentro de la plataforma.
+> Haremos un sondeo periódico con JavaScript sencillo en lugar de WebSockets para no añadir complejidad innecesaria.
 
 > **🤖 SpecLab**
 >
-> Resumen de la etapa PRD para 'compartiendoapuntes':
->
-> Confirmado:
->
-> Usuarios y Roles: Estudiantes registrados en la plataforma. Rol de Administrador de grupo (creador) y rol de Miembro invitado.
-> Autenticación: Registro e inicio de sesión tradicional (correo y contraseña) e integración con Google Sign-In.
-> Creación y Visibilidad de Grupos: Creados por cualquier usuario. Visibilidad configurable al crear: público (aparece en directorio/buscador) o privado (oculto, accesible solo por enlace de invitación directo sin aprobación requerida).
-> Gestión de Materiales: Subida y almacenamiento de archivos (PDF, imágenes, documentos de texto) organizados por carpetas o asignaturas. Esquema colaborativo: cualquier miembro puede subir y crear carpetas; solo el autor o el administrador del grupo pueden editar o eliminar el archivo.
-> Almacenamiento y Límites: Cuota fija por grupo (1 GB acumulado máximo), con bloqueo de subidas al agotarse el espacio.
-> Comunicación: Chat grupal privado integrado exclusivamente para los integrantes de cada grupo.
-> Notificaciones: Sistema in-app con indicadores visuales (badge/campana) para nuevos archivos y mensajes no leídos.
-> Pendiente / Supuestos a definir en la etapa técnica:
->
-> Política de retención de archivos y protocolo ante eliminación de un grupo o baja del administrador (transferencia de propiedad).
-> Tipos de archivo y extensiones MIME permitidas de forma estricta (validación de seguridad).
-> Mecanismo de persistencia y transporte para el chat grupal (WebSockets / Server-Sent Events / Polling).
-
-> **🤖 SpecLab**
->
-> He generado `PRD.md`.
+> Para el almacenamiento de las fotografías que subirán los propietarios al publicar sus anuncios, ¿tenéis preferencia por algún servicio de almacenamiento en la nube (como AWS S3, Cloudinary u otros) o se guardarán en el almacenamiento local del propio servidor?
 
 > **👤 Usuario**
 >
-> vamos ahora a definir el documento técnico
+> Se guardarán en el disco del servidor dentro de un volumen de Docker, generando miniaturas al subirlas y guardando solo la ruta en la base de datos.
 
 > **🤖 SpecLab**
 >
-> La etapa de PRD ha quedado completada con todos los aspectos clave del MVP definidos y validados:
->
-> Confirmado:
->
-> Autenticación: Registro e inicio de sesión tradicional (correo/contraseña) y Google Sign-In.
-> Gestión de grupos: Creación de grupos con visibilidad configurable (públicos en directorio/buscador o privados ocultos), asignando al creador el rol de administrador.
-> Invitaciones: Acceso directo mediante enlace único de invitación para usuarios registrados.
-> Almacenamiento y archivos: Subida y organización en carpetas de PDFs, imágenes y documentos de texto con una cuota límite estricta de 1 GB por grupo.
-> Permisos y moderación: Esquema colaborativo donde cualquier miembro puede subir archivos y crear carpetas; solo el autor o el administrador del grupo pueden editar o eliminar archivos.
-> Comunicación: Canal de chat exclusivo y privado para los miembros de cada grupo con historial persistente.
-> Notificaciones: Sistema in-app con badges o indicadores visuales para alertar sobre nuevos mensajes y archivos cargados.
-> Pendiente:
->
-> Pasar a la etapa del Documento Técnico para definir arquitectura, stack tecnológico, modelo de datos y contratos de API.
-
-## Documento técnico
-
-> **🤖 SpecLab**
->
-> ¿Qué stack tecnológico principal y arquitectura base prefieres para el desarrollo de la plataforma?
+> Dado que la verificación de cuentas por correo electrónico es un requisito clave, ¿qué servicio o solución tenéis previsto utilizar para el envío de estos correos transaccionales (por ejemplo, servicios como SendGrid, Mailgun, Amazon SES o un servidor SMTP propio)?
 
 > **👤 Usuario**
 >
-> Framework FullStack con React, Node.js y bases de datos PostgreSQL y almacenamiento de archivos MinIO
+> Utilizaremos un servicio externo como SendGrid mediante SMTP para no complicarnos gestionando un servidor de correo propio.
 
 > **🤖 SpecLab**
 >
-> ¿Qué mecanismo prefieres implementar para la comunicación en tiempo real del chat grupal y las notificaciones in-app?
-
-> **👤 Usuario**
->
-> WebSockets con Socket.io en Node.js para mensajería bidireccional y entrega inmediata de eventos y notificaciones
+> ¿Dónde tenéis previsto desplegar los contenedores de Docker (por ejemplo, un VPS tipo Hetzner o DigitalOcean, o algún servicio gestionado) y utilizaréis algún servidor web inverso como Nginx delante de Flask para servir estáticos y gestionar el certificado SSL?
 
 > **🤖 SpecLab**
 >
-> ¿Qué estrategia técnica prefieres para la subida de archivos y el control del límite de cuota (1 GB) hacia MinIO?
-
-> **👤 Usuario**
->
-> Generación de URLs prefirmadas (Presigned URLs) en el backend tras validar la cuota en PostgreSQL, permitiendo la carga directa del cliente a MinIO y reduciendo la carga en Node.js
-
-> **🤖 SpecLab**
->
-> ¿Qué estrategia y mecanismos prefieres para implementar la autenticación (email/contraseña y Google Sign-In) y la persistencia de sesión?
-
-> **👤 Usuario**
->
-> Tokens JWT (Access Token de corta duración y Refresh Token almacenado en cookie HttpOnly segura) junto con Passport.js o flujo OAuth 2.0 nativo de Google
-
-> **🤖 SpecLab**
->
-> ¿Qué estrategia de infraestructura, empaquetado y despliegue prefieres para alojar los servicios del sistema (Node.js, React, PostgreSQL y MinIO)?
-
-> **👤 Usuario**
->
-> Contenedores Docker orquestados con Docker Compose en un servidor VPS o cloud (DigitalOcean, AWS, Hetzner), facilitando paridad entre entornos de desarrollo y producción.
-
-> **🤖 SpecLab**
->
-> Decisiones confirmadas:
->
-> Stack principal: Frontend en React, Backend en Node.js, Base de datos relacional PostgreSQL y almacenamiento de objetos S3-compatible mediante MinIO.
-> Comunicación en tiempo real: WebSockets mediante Socket.io en Node.js para la entrega instantánea de mensajes de chat grupal y notificaciones in-app.
-> Gestión de archivos y cuota: Generación de URLs prefirmadas (Presigned URLs) en el backend previa validación del cupo máximo de 1 GB por grupo en PostgreSQL, permitiendo carga directa del cliente a MinIO.
-> Autenticación y sesiones: Flujo híbrido con JWT (Access Token de corta duración y Refresh Token almacenado en cookie segura HttpOnly) integrando Google OAuth 2.0 y credenciales por email/contraseña.
-> Infraestructura y despliegue: Contenedorización con Docker y orquestación con Docker Compose en servidor VPS/Cloud para todos los servicios (React, Node.js, PostgreSQL, MinIO).
-> Decisiones pendientes / supuestos:
->
-> Selección específica del ORM o query builder (e.g., Prisma, Drizzle, TypeORM o pg/Kysely).
-> Estrategia de backups periódicos automatizados para el volumen de PostgreSQL y MinIO.
-> Uso de proxy inverso / balanceador (e.g., NGINX, Traefik o Caddy) para terminación TLS/SSL y gestión de certificados (Let's Encrypt).
-
-> **🤖 SpecLab**
->
-> He generado `docu_tech.md`.
+> He generado el documento técnico. Puedes revisarlo, descargarlo o seguir corrigiendo y pulsar «Actualizar documento técnico».

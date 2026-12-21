@@ -3,7 +3,12 @@
 Las clases internas describen sus elementos. Los campos son obligatorios;
 Pydantic comprueba los tipos, pero no la corrección del contenido generado.
 """
-from pydantic import BaseModel
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from speclab.texto import parrafo
 
 
 class PRD(BaseModel):
@@ -35,7 +40,9 @@ class DocumentoTecnico(BaseModel):
         nombre: str
         funcion: str
         justificacion: str
-        estado: str
+        estado: Literal["confirmada", "recomendada", "pendiente"] = Field(description=parrafo("""
+                confirmada: la ha pedido el usuario; recomendada: la propone SpecLab; pendiente: falta decidirla
+            """))
 
     class FuenteTecnica(BaseModel):
         fuente: str

@@ -2,112 +2,70 @@
 
 ## 1. Introducción
 
-compartiendoapuntes es una plataforma web colaborativa diseñada para que estudiantes compartan y organicen apuntes y materiales académicos en un único lugar. La solución permite la creación de grupos de estudio con privacidad configurable (públicos o privados), acceso directo mediante enlaces de invitación, repositorio de documentos estructurado en carpetas con control de cuota de almacenamiento de 1 GB por grupo, un canal de chat interno exclusivo y un sistema de notificaciones in-app.
+Esta plataforma web está concebida para la compraventa de pisos exclusivamente entre particulares en España, eliminando la intermediación de agencias inmobiliarias. El sistema permite la publicación de anuncios organizados geográficamente por ciudad y barrio, ofrece un proceso de registro simple mediante confirmación por correo electrónico y facilita la toma de contacto a través de un chat interno protegido, manteniendo ocultos los datos personales de las partes. El alcance operativo concluye en dicha comunicación, por lo que cualquier negociación, reserva o trámite legal posterior se realiza íntegramente por cuenta de los particulares fuera de la herramienta. Además, el servicio es totalmente gratuito en todas sus fases.
 
 ## 2. Objetivos de la aplicación
 
-- Facilitar el acceso y autenticación ágil mediante registro tradicional y Google Sign-In.
-- Permitir la creación y administración de grupos de estudio con opciones de visibilidad pública o privada.
-- Proveer un espacio colaborativo para subir y organizar archivos académicos (PDF, imágenes, textos) respetando un límite de 1 GB por grupo.
-- Integrar canales de comunicación directa y notificaciones internas para mantener informados a los miembros de cada grupo.
+- Permitir la conexión directa y sin intermediarios entre compradores y vendedores particulares de viviendas en España.
+- Garantizar la privacidad de los usuarios centralizando las comunicaciones en un chat interno que oculte teléfonos y correos electrónicos.
+- Facilitar un acceso rápido y sin fricciones mediante la verificación de cuentas a través de enlace por correo electrónico, prescindiendo de trámites documentales complejos.
+- Proporcionar un catálogo organizado por ciudad y barrio de cobertura nacional con acceso totalmente gratuito.
 
 ## 3. Casos de uso
 
 | Identificador | Nombre | Actor | Descripción |
 |---|---|---|---|
-| CU-01 | Autenticación de usuarios | Estudiante | El usuario se registra o inicia sesión en la plataforma utilizando correo y contraseña o su cuenta de Google. |
-| CU-02 | Creación y configuración de grupos | Estudiante (Administrador del grupo) | El usuario crea un nuevo grupo de estudio y define su visibilidad como público o privado. |
-| CU-03 | Unión a un grupo por enlace | Estudiante registrado | El usuario hace clic en un enlace de invitación e ingresa directamente como miembro del grupo sin aprobación manual. |
-| CU-04 | Gestión de carpetas y archivos | Miembro del grupo | Los miembros crean carpetas y suben archivos de estudio respetando la cuota de almacenamiento del grupo. |
-| CU-05 | Moderación de archivos | Autor del archivo / Administrador del grupo | El creador de un archivo o el administrador del grupo modifican o eliminan el archivo seleccionado. |
-| CU-06 | Participación en el chat grupal | Miembro del grupo | Los integrantes del grupo intercambian mensajes de texto en un espacio privado. |
-| CU-07 | Recepción de notificaciones in-app | Miembro del grupo | El usuario visualiza alertas en la interfaz sobre nuevos mensajes y archivos cargados. |
+| CU-01 | Registro y verificación de cuenta | Usuario particular (comprador o vendedor) | El usuario se registra aportando su correo electrónico y confirma su cuenta a través de un enlace de activación para poder operar en la plataforma. |
+| CU-02 | Publicación de anuncio de vivienda | Vendedor particular | El vendedor registrado da de alta un anuncio de su inmueble asignándole la ciudad y el barrio correspondientes dentro del territorio nacional. |
+| CU-03 | Búsqueda y consulta de inmuebles | Comprador particular | El comprador navega y localiza anuncios de pisos organizados por ciudad y barrio sin coste alguno. |
+| CU-04 | Contacto por mensajería interna | Comprador particular y Vendedor particular | El comprador registrado inicia una conversación mediante un chat interno en la plataforma para comunicarse de forma privada con el vendedor sin intermediarios. |
 
 ## 4. Historias de usuario
 
-### HU-01. Registro e inicio de sesión
+### HU-01. Registro de cuenta mediante enlace de verificación
 
 **Caso de uso asociado:** CU-01.
 
-Como estudiante, quiero registrarme e iniciar sesión con mi correo o con Google Sign-In, para acceder rápidamente a mi cuenta.
+Como usuario particular, quiero registrarme con mi correo electrónico y recibir un enlace de confirmación, para disponer de una cuenta activa sin tener que realizar trámites burocráticos.
 
 **Criterios de aceptación**
 
-- El formulario permite el registro con nombre, correo válido y contraseña segura.
-- Existe un botón funcional de 'Iniciar sesión con Google'.
-- Al autenticarse correctamente, el usuario es redirigido a la vista principal de la plataforma.
+- El formulario de registro solicita únicamente las credenciales básicas de acceso.
+- El sistema remite automáticamente un correo electrónico con un enlace de verificación único.
+- Al pulsar el enlace, la cuenta queda activada y el usuario puede iniciar sesión.
 
-### HU-02. Crear grupo con visibilidad configurable
+### HU-02. Publicación gratuita de anuncio
 
 **Caso de uso asociado:** CU-02.
 
-Como estudiante, quiero crear un grupo y marcarlo como público o privado, para controlar cómo otros usuarios pueden descubrirlo.
+Como vendedor particular, quiero publicar el anuncio de mi piso indicando ciudad y barrio, para que los compradores interesados puedan encontrarlo de forma gratuita.
 
 **Criterios de aceptación**
 
-- El creador puede seleccionar entre visibilidad 'Pública' o 'Privada' durante la creación.
-- Los grupos públicos aparecen en el directorio y buscador de la plataforma.
-- Los grupos privados quedan ocultos de búsquedas y directorios generales.
-- El usuario creador adquiere automáticamente el rol de administrador del grupo.
+- El formulario de alta de inmueble exige la selección obligatoria de ciudad y barrio en España.
+- El anuncio se publica sin requerir ningún tipo de pago ni suscripción.
+- La ficha pública del anuncio no muestra el número de teléfono ni el correo del propietario.
 
-### HU-03. Acceso directo mediante enlace de invitación
+### HU-03. Exploración de pisos por ubicación geográfica
 
 **Caso de uso asociado:** CU-03.
 
-Como estudiante registrado, quiero unirme a un grupo usando un enlace de invitación, para ingresar de forma inmediata sin esperar aprobación.
+Como comprador particular, quiero filtrar y consultar viviendas por ciudad y barrio, para encontrar opciones que se adapten a la zona de España que me interesa.
 
 **Criterios de aceptación**
 
-- El administrador puede generar y copiar un enlace único de invitación al grupo.
-- Cualquier usuario con sesión activa que abra el enlace se convierte inmediatamente en miembro del grupo.
-- Si el usuario no tiene sesión iniciada, se le solicita autenticarse antes de completar la unión al grupo.
+- La plataforma muestra la lista de anuncios asociados a la ciudad y barrio seleccionados.
+- Todos los anuncios visibles corresponden a particulares sin presencia de inmobiliarias.
+- La consulta de anuncios es accesible sin requerir un pago previo.
 
-### HU-04. Subida de archivos y organización por carpetas
+### HU-04. Comunicación privada mediante chat interno
 
 **Caso de uso asociado:** CU-04.
 
-Como miembro de un grupo, quiero crear carpetas y subir archivos PDF, imágenes o documentos de texto, para estructurar los apuntes de clase.
+Como comprador registrado, quiero enviar mensajes a través de un chat interno al vendedor de un anuncio, para resolver dudas y coordinar los siguientes pasos sin revelar mi teléfono o correo.
 
 **Criterios de aceptación**
 
-- Cualquier miembro del grupo puede crear carpetas y subcarpetas.
-- Se permite subir archivos en formatos PDF, imágenes y documentos de texto.
-- El sistema valida el almacenamiento restante del grupo antes de aceptar la subida.
-- Si la subida excede el límite acumulado de 1 GB del grupo, se bloquea la operación y se muestra un mensaje de alerta.
-
-### HU-05. Edición y eliminación de materiales
-
-**Caso de uso asociado:** CU-05.
-
-Como autor del archivo o administrador del grupo, quiero editar o eliminar materiales compartidos, para mantener el contenido actualizado y ordenado.
-
-**Criterios de aceptación**
-
-- El autor de un archivo puede modificar su información o eliminarlo.
-- El administrador del grupo puede eliminar cualquier archivo del grupo.
-- Los miembros que no son autores ni administradores no tienen habilitada la opción de editar ni eliminar archivos ajenos.
-- Al eliminar un archivo, se libera el espacio correspondiente en la cuota de 1 GB del grupo.
-
-### HU-06. Chat privado del grupo
-
-**Caso de uso asociado:** CU-06.
-
-Como miembro de un grupo, quiero enviar y leer mensajes en un chat exclusivo, para resolver dudas con mis compañeros de grupo.
-
-**Criterios de aceptación**
-
-- Solo los usuarios que pertenezcan al grupo pueden visualizar y enviar mensajes en el chat.
-- Los mensajes muestran el nombre del autor y la fecha/hora de envío.
-- El historial de mensajes se mantiene accesible para todos los miembros actuales.
-
-### HU-07. Notificaciones in-app de actividad
-
-**Caso de uso asociado:** CU-07.
-
-Como miembro de un grupo, quiero ver indicadores visuales de mensajes y archivos no leídos, para estar al tanto de las novedades de mis materias.
-
-**Criterios de aceptación**
-
-- Se muestra un icono (campana o badge numérico) en la interfaz ante nuevos mensajes o archivos subidos.
-- El indicador refleja el estado de no leído y se actualiza al revisar la sección correspondiente.
-- Las alertas solo consideran la actividad de los grupos a los que pertenece el usuario.
+- El inicio de conversación mediante el chat exige que el comprador haya iniciado sesión con cuenta verificada.
+- El chat mantiene ocultos los correos y teléfonos de ambas partes en todo momento.
+- La conversación concluye en el intercambio de mensajes, sin mecanismos para formalizar pagos, reservas u ofertas contractuales dentro de la plataforma.
