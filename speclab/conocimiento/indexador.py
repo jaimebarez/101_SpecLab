@@ -22,7 +22,6 @@ def _silencio(_: str) -> None:
     pass
 
 
-# Las rutas por defecto se leen al llamar (no al importar) para poder cambiarlas en las pruebas.
 def listar_markdown(corpus: Path | None = None) -> list[Path]:
     corpus = corpus or config.CORPUS_PATH
     archivos = sorted(archivo for archivo in corpus.rglob("*") if archivo.is_file() and archivo.suffix.lower() == ".md")

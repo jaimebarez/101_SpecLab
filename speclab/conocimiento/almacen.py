@@ -33,7 +33,6 @@ def crear_embeddings(api_key: str, tarea: Tarea) -> Embeddings:
 
 
 def crear_cliente(ruta: Path | None = None) -> ClientAPI:
-    # La ruta por defecto se lee al llamar (no al importar) para poder cambiarla en las pruebas.
     return PersistentClient(path=str(ruta or config.CHROMA_DB_PATH))
 
 
