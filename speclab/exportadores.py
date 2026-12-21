@@ -13,6 +13,8 @@ FICHERO_PRD = "PRD.md"
 FICHERO_DOCUMENTO_TECNICO = "docu_tech.md"
 FICHERO_HISTORIAS = "historias_usuario.csv"
 
+COLUMNAS_JIRA = ["Summary", "Issue Type", "Description", "Labels"]
+
 
 def _celda(texto: str) -> str:
     """Evita que saltos de línea o barras rompan una tabla Markdown."""
@@ -41,14 +43,10 @@ def documento_tecnico_a_markdown(documento) -> str:
 
 
 def historias_a_csv(prd) -> str:
-    """Historias de usuario en CSV para importar en Jira (CSV Importer).
-
-    Mapeo de campos: Summary ← «ID. título»; Issue Type ← Story;
-    Description ← enunciado + caso de uso + criterios; Labels ← speclab.
-    """
+    """Historias de usuario en CSV para importar en Jira (CSV Importer)."""
     salida = io.StringIO()
-    escritor = csv.writer(salida, lineterminator="\n")
-    escritor.writerow(["Summary", "Issue Type", "Description", "Labels"])
+    escritor = csv.DictWriter(salida, COLUMNAS_JIRA, lineterminator="\n")
+    escritor.writeheader()
     for historia in prd.historias_usuario:
         criterios = "\n".join(f"- {criterio}" for criterio in historia.criterios_aceptacion)
         descripcion = (
@@ -56,7 +54,14 @@ def historias_a_csv(prd) -> str:
             f"Caso de uso: {historia.caso_uso_asociado}\n\n"
             f"Criterios de aceptación:\n{criterios}"
         )
-        escritor.writerow([f"{historia.identificador}. {historia.titulo}", "Story", descripcion, "speclab"])
+        escritor.writerow(
+            {
+                "Summary": f"{historia.identificador}. {historia.titulo}",
+                "Issue Type": "Story",
+                "Description": descripcion,
+                "Labels": "speclab",
+            }
+        )
     return salida.getvalue()
 
 
