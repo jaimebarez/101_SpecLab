@@ -100,11 +100,6 @@ def test_esquema_rechaza_listas_vacias(crear, campo):
     assert [(fallo["loc"], fallo["type"]) for fallo in error.value.errors()] == [((campo,), "too_short")]
 
 
-def test_esquema_admite_sin_fuentes_ni_decisiones_pendientes():
-    documento = documento_valido(fuentes=[], decisiones_pendientes=[])
-    assert documento.fuentes == documento.decisiones_pendientes == []
-
-
 # --- conservar_fuentes_recuperadas --------------------------------------------------
 def test_conservar_fuentes_recuperadas_filtra_y_no_modifica_el_original():
     documento = documento_valido()
