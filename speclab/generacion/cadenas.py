@@ -19,6 +19,7 @@ from speclab.generacion.prompts import (
 )
 
 REINTENTOS = 1
+MOTIVOS = {"too_short": "está vacía", "missing": "falta"}  # Errores de Pydantic más probables, en español.
 SIN_PREFERENCIAS = "El usuario no ha expresado preferencias."
 SIN_CONTEXTO = "No se ha recuperado documentación del corpus."
 
@@ -57,8 +58,24 @@ def responder_conversacion(mensaje: str, historial: list[BaseMessage], fase: Fas
 
 
 # --- Generación estructurada --------------------------------------------------------
+def _describir_error(error: Exception) -> str:
+    """Motivo legible: con Pydantic, cada campo que falla y por qué; si no, la primera línea del error."""
+    # El parser de LangChain envuelve el error de Pydantic en un OutputParserException.
+    causa = error if isinstance(error, ValidationError) else error.__cause__
+    if isinstance(causa, ValidationError):
+        return "; ".join(
+            f"{'.'.join(map(str, fallo['loc']))}: {MOTIVOS.get(fallo['type'], fallo['msg'])}"
+            for fallo in causa.errors()
+        )
+    return str(error).splitlines()[0] if str(error) else repr(error)
+
+
 def _invocar_estructurado[T: BaseModel](
-    prompt: ChatPromptTemplate, entradas: dict, esquema: type[T], llm: BaseChatModel, validar: Callable[[T], None]
+    prompt: ChatPromptTemplate,
+    entradas: dict,
+    esquema: type[T],
+    llm: BaseChatModel,
+    validar: Callable[[T], None] | None = None,
 ) -> T:
     """Invoca una cadena con salida estructurada y valida el resultado.
 
@@ -74,30 +91,22 @@ def _invocar_estructurado[T: BaseModel](
                 raise ValueError("el modelo no devolvió ningún dato estructurado")
             if not isinstance(resultado, esquema):
                 resultado = esquema.model_validate(resultado)
-            validar(resultado)
+            if validar:
+                validar(resultado)
             return resultado
         except (ValidationError, ValueError) as error:
-            ultimo_error = str(error).splitlines()[0] if str(error) else repr(error)
+            ultimo_error = _describir_error(error)
     raise SalidaInvalida(f"La salida del modelo no es válida ({ultimo_error}).")
 
 
 def validar_prd(prd: PRD) -> None:
-    """Coherencia que Pydantic no comprueba: bloques presentes y referencias válidas."""
-    if not prd.introduccion.strip() or not prd.objetivos:
-        raise ValueError("el PRD no tiene introducción u objetivos")
-    if not prd.casos_uso or not prd.historias_usuario:
-        raise ValueError("el PRD no tiene casos de uso o historias de usuario")
+    """Coherencia que Pydantic no comprueba: introducción con texto y referencias válidas."""
+    if not prd.introduccion.strip():
+        raise ValueError("el PRD no tiene introducción")
     casos = {caso.identificador for caso in prd.casos_uso}
     for historia in prd.historias_usuario:
         if historia.caso_uso_asociado not in casos:
             raise ValueError(f"{historia.identificador} cita un caso de uso inexistente ({historia.caso_uso_asociado})")
-        if not historia.criterios_aceptacion:
-            raise ValueError(f"{historia.identificador} no tiene criterios de aceptación")
-
-
-def validar_documento_tecnico(documento: DocumentoTecnico) -> None:
-    if not documento.tecnologias:
-        raise ValueError("el documento técnico no propone tecnologías")
 
 
 def conservar_fuentes_recuperadas(documento: DocumentoTecnico, recuperados: list[Document]) -> DocumentoTecnico:
@@ -126,6 +135,5 @@ def generar_documento_tecnico(
         },
         DocumentoTecnico,
         llm,
-        validar_documento_tecnico,
     )
     return conservar_fuentes_recuperadas(documento, recuperados)

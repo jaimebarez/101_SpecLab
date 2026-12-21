@@ -62,7 +62,8 @@ El corpus tiene **46 documentos Markdown** en diez áreas (fundamentos web, back
 ## Errores y validación
 
 - Si una generación falla se **conserva la última versión válida** y la interfaz explica qué ha pasado: falta de base documental, clave ausente o inválida, o salida estructurada inválida (`SalidaInvalida`).
-- Pydantic comprueba los tipos, no la coherencia del contenido. Por eso hay validación adicional: cada historia debe citar un caso de uso existente y tener criterios de aceptación.
+- Pydantic comprueba los tipos y que no vengan vacías las listas imprescindibles (objetivos, casos de uso, historias, criterios de aceptación, tecnologías y reglas de desarrollo), no la coherencia del contenido. Por eso hay validación adicional: la introducción debe tener texto y cada historia, citar un caso de uso existente.
+- El mensaje de `SalidaInvalida` indica el campo que falla y el motivo, por ejemplo `historias_usuario.0.criterios_aceptacion: está vacía`.
 
 ## Exportación a Jira
 
