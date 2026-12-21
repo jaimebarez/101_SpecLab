@@ -19,7 +19,7 @@ from speclab.generacion.prompts import (
 )
 
 REINTENTOS = 1
-MOTIVOS = {"too_short": "está vacía", "missing": "falta"}  # Errores de Pydantic más probables, en español.
+MOTIVOS = {"too_short": "está vacía", "missing": "falta"}
 SIN_PREFERENCIAS = "El usuario no ha expresado preferencias."
 SIN_CONTEXTO = "No se ha recuperado documentación del corpus."
 

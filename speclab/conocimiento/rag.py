@@ -30,7 +30,8 @@ def recuperar_documentos(consulta: str, api_key: str, k: int = SEARCH_K) -> list
 
 def consultas_tecnicas(prd_markdown: str, preferencias: str) -> list[str]:
     """Consultas para el documento técnico: las preferencias (si las hay) y el resumen del PRD."""
-    consultas = [preferencias.strip()] if preferencias.strip() else []
+    preferencias_limpias = preferencias.strip()
+    consultas = [preferencias_limpias] if preferencias_limpias else []
     consultas.append(prd_markdown[:LONGITUD_CONSULTA_PRD])
     return consultas
 
