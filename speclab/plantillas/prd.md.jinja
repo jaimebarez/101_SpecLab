@@ -1,0 +1,35 @@
+# PRD
+
+## 1. Introducción
+
+{{ prd.introduccion | trim }}
+
+## 2. Objetivos de la aplicación
+
+{% for objetivo in prd.objetivos %}
+- {{ objetivo }}
+{% endfor %}
+
+## 3. Casos de uso
+
+| Identificador | Nombre | Actor | Descripción |
+|---|---|---|---|
+{% for caso in prd.casos_uso %}
+| {{ caso.identificador | celda }} | {{ caso.nombre | celda }} | {{ caso.actor | celda }} | {{ caso.descripcion | celda }} |
+{% endfor %}
+
+## 4. Historias de usuario
+{% for historia in prd.historias_usuario %}
+
+### {{ historia.identificador }}. {{ historia.titulo }}
+
+**Caso de uso asociado:** {{ historia.caso_uso_asociado }}.
+
+{{ historia.enunciado | trim }}
+
+**Criterios de aceptación**
+
+{% for criterio in historia.criterios_aceptacion %}
+- {{ criterio }}
+{% endfor %}
+{% endfor %}

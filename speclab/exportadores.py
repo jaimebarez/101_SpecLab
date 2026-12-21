@@ -2,6 +2,9 @@
 
 import csv
 import io
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from speclab.dominio.tipos import ROTULOS_ROL, TITULOS_FASE, Fase, Rol
 
@@ -16,88 +19,25 @@ def _celda(texto: str) -> str:
     return str(texto).replace("|", "\\|").replace("\n", " ").strip()
 
 
+# StrictUndefined: un campo mal escrito en una plantilla lanza un error en vez de salir vacío.
+_entorno = Environment(
+    loader=FileSystemLoader(Path(__file__).parent / "plantillas"),
+    undefined=StrictUndefined,
+    trim_blocks=True,  # Las líneas de {% … %} no dejan líneas en blanco.
+    keep_trailing_newline=True,
+)
+_entorno.filters["celda"] = _celda
+# Se cargan al importar: si falta una plantilla o tiene un error de sintaxis, la aplicación no arranca.
+_PLANTILLA_PRD = _entorno.get_template("prd.md.jinja")
+_PLANTILLA_DOCUMENTO_TECNICO = _entorno.get_template("documento_tecnico.md.jinja")
+
+
 def prd_a_markdown(prd) -> str:
-    lineas = [
-        "# PRD",
-        "",
-        "## 1. Introducción",
-        "",
-        prd.introduccion.strip(),
-        "",
-        "## 2. Objetivos de la aplicación",
-        "",
-    ]
-    lineas += [f"- {objetivo}" for objetivo in prd.objetivos]
-
-    lineas += ["", "## 3. Casos de uso", "", "| Identificador | Nombre | Actor | Descripción |", "|---|---|---|---|"]
-    for caso in prd.casos_uso:
-        lineas.append(
-            f"| {_celda(caso.identificador)} | {_celda(caso.nombre)} | "
-            f"{_celda(caso.actor)} | {_celda(caso.descripcion)} |"
-        )
-
-    lineas += ["", "## 4. Historias de usuario"]
-    for historia in prd.historias_usuario:
-        lineas += [
-            "",
-            f"### {historia.identificador}. {historia.titulo}",
-            "",
-            f"**Caso de uso asociado:** {historia.caso_uso_asociado}.",
-            "",
-            historia.enunciado.strip(),
-            "",
-            "**Criterios de aceptación**",
-            "",
-        ]
-        lineas += [f"- {criterio}" for criterio in historia.criterios_aceptacion]
-    return "\n".join(lineas) + "\n"
+    return _PLANTILLA_PRD.render(prd=prd)
 
 
 def documento_tecnico_a_markdown(documento) -> str:
-    lineas = [
-        "# Documento técnico",
-        "",
-        "## 1. Contexto y restricciones",
-        "",
-        documento.contexto_restricciones.strip(),
-        "",
-        "## 2. Tecnologías seleccionadas",
-    ]
-    for tecnologia in documento.tecnologias:
-        lineas += [
-            "",
-            f"### {tecnologia.nombre}",
-            "",
-            f"**Estado:** {tecnologia.estado}.",
-            "",
-            f"**Función:** {tecnologia.funcion}",
-            "",
-            f"**Justificación:** {tecnologia.justificacion}",
-        ]
-
-    lineas += [
-        "",
-        "## 3. Organización e integración",
-        "",
-        documento.organizacion_integracion.strip(),
-        "",
-        "## 4. Reglas de desarrollo",
-        "",
-    ]
-    lineas += [f"- {regla}" for regla in documento.reglas_desarrollo]
-
-    lineas += ["", "## 5. Fuentes utilizadas", ""]
-    if documento.fuentes:
-        lineas += [f"- `{fuente.fuente}`: {fuente.uso}" for fuente in documento.fuentes]
-    else:
-        lineas.append("- No se ha utilizado ninguna fuente del corpus.")
-
-    lineas += ["", "## 6. Decisiones pendientes", ""]
-    if documento.decisiones_pendientes:
-        lineas += [f"- {decision}" for decision in documento.decisiones_pendientes]
-    else:
-        lineas.append("- Ninguna.")
-    return "\n".join(lineas) + "\n"
+    return _PLANTILLA_DOCUMENTO_TECNICO.render(documento=documento)
 
 
 def historias_a_csv(prd) -> str:

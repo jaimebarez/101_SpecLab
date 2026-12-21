@@ -13,6 +13,7 @@ dependencies    = [
     "pydantic~=2.14.2",               # Define y valida las estructuras de los resultados generados.
     "streamlit~=1.49",                # Interfaz web; actualizaciones compatibles dentro de la serie 1.x.
     "en-core-web-sm",                 # Modelo de spaCy que unstructured necesita; sin él lo descarga al indexar (ver [tool.uv.sources]).
+    "jinja2~=3.1.6",                  # Plantillas de los documentos Markdown (speclab/plantillas/).
     "google-genai~=2.34",             # SDK de Google: errores.py importa sus excepciones directamente.
 ]
 

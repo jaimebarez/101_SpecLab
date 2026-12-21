@@ -45,6 +45,7 @@ El código está en el paquete `speclab/`, por capas; `app.py` queda en la raíz
 | `speclab/conocimiento/` | `almacen.py` (embeddings y ChromaDB), `indexador.py` (carga e indexación del corpus) y `rag.py` (qué consultar y recuperación). |
 | `speclab/iconos.py` | Iconos de la interfaz, en un solo `Enum`. |
 | `speclab/exportadores.py`, `errores.py`, `excepciones.py` | Markdown y CSV sin llamar al modelo; mensajes de error para la interfaz; excepciones propias (`SalidaInvalida`, `BaseDocumentalNoDisponible`). |
+| `speclab/plantillas/` | Plantillas Jinja2 de `PRD.md` y `docu_tech.md`, que rellena `exportadores.py`. |
 | `tests/`, `scripts/` | Pruebas con pytest; herramientas (`preflight_despliegue.py`, `generar_ejemplo.py`), que se lanzan como `uv run python -m scripts.<nombre>`. |
 | `corpus/`, `chroma_db/` | Fichas técnicas en Markdown y su base vectorial ya indexada (se versiona porque el despliegue la necesita). |
 

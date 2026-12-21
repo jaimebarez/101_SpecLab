@@ -93,7 +93,7 @@ El código está en el paquete `speclab/` (subpaquetes `dominio/`, `generacion/`
 | `speclab/sesion.py` | Clase `Sesion` (dataclass) con el estado y sus transiciones: `registrar_turno`, `aplicar_prd`, `aplicar_documento_tecnico`, `volver_a_producto`. Las fases (`Fase`) y los roles son `Enum`. No depende de Streamlit, así que se prueba sin interfaz. |
 | `speclab/errores.py` | Traduce las excepciones por tipo (`ModelAuthenticationError`, `ModelRateLimitError`…) y por el código HTTP de Google que viaja en la cadena de causas, no comparando textos. |
 | `app.py` | Solo interfaz: guarda una `Sesion` en `st.session_state`, llama a los módulos y muestra. Los documentos y el CSV se guardan en la sesión y las descargas usan lo guardado, sin llamar al modelo; un fallo conserva la última versión válida. Muestra la versión (`config.VERSION`, de `pyproject.toml`) en la barra lateral para saber qué versión está desplegada. |
-| `speclab/exportadores.py` | Markdown y CSV deterministas, sin LLM. |
+| `speclab/exportadores.py` | Markdown y CSV deterministas, sin LLM. El PRD y el documento técnico se escriben con plantillas Jinja2 (`speclab/plantillas/`), que se leen como el documento final. Los errores salen pronto: las plantillas se cargan al arrancar y un campo que no existe lanza un error (`StrictUndefined`) en vez de salir vacío. |
 
 ### Retirada de `langchain-community`
 

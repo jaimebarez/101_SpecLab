@@ -2,6 +2,10 @@
 
 import csv
 import io
+from types import SimpleNamespace
+
+import pytest
+from jinja2 import UndefinedError
 
 from dobles import documento_valido, prd_valido
 from speclab.exportadores import documento_tecnico_a_markdown, historias_a_csv, prd_a_markdown
@@ -49,6 +53,22 @@ def test_documento_tecnico_sin_fuentes_ni_decisiones():
     md = documento_tecnico_a_markdown(documento_valido(fuentes=[], decisiones_pendientes=[]))
     assert "- No se ha utilizado ninguna fuente del corpus." in md
     assert "## 6. Decisiones pendientes\n\n- Ninguna." in md
+
+
+@pytest.mark.parametrize(
+    "exportar, valido, campo",
+    [
+        (prd_a_markdown, prd_valido, "introduccion"),
+        (prd_a_markdown, prd_valido, "objetivos"),
+        (documento_tecnico_a_markdown, documento_valido, "organizacion_integracion"),
+        (documento_tecnico_a_markdown, documento_valido, "fuentes"),
+    ],
+)
+def test_un_campo_que_no_existe_da_error_y_no_sale_vacio(exportar, valido, campo):
+    datos = dict(valido())
+    del datos[campo]
+    with pytest.raises(UndefinedError, match=campo):
+        exportar(SimpleNamespace(**datos))
 
 
 def test_historias_a_csv_para_jira():

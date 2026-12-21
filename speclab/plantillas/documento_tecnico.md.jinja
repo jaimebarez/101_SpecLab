@@ -1,0 +1,43 @@
+# Documento técnico
+
+## 1. Contexto y restricciones
+
+{{ documento.contexto_restricciones | trim }}
+
+## 2. Tecnologías seleccionadas
+{% for tecnologia in documento.tecnologias %}
+
+### {{ tecnologia.nombre }}
+
+**Estado:** {{ tecnologia.estado }}.
+
+**Función:** {{ tecnologia.funcion }}
+
+**Justificación:** {{ tecnologia.justificacion }}
+{% endfor %}
+
+## 3. Organización e integración
+
+{{ documento.organizacion_integracion | trim }}
+
+## 4. Reglas de desarrollo
+
+{% for regla in documento.reglas_desarrollo %}
+- {{ regla }}
+{% endfor %}
+
+## 5. Fuentes utilizadas
+
+{% for fuente in documento.fuentes %}
+- `{{ fuente.fuente }}`: {{ fuente.uso }}
+{% else %}
+- No se ha utilizado ninguna fuente del corpus.
+{% endfor %}
+
+## 6. Decisiones pendientes
+
+{% for decision in documento.decisiones_pendientes %}
+- {{ decision }}
+{% else %}
+- Ninguna.
+{% endfor %}
