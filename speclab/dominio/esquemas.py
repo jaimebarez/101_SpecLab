@@ -41,11 +41,9 @@ class DocumentoTecnico(BaseModel):
         nombre: str
         funcion: str
         justificacion: str
-        estado: Literal["confirmada", "recomendada", "pendiente"] = Field(
-            description=parrafo("""
+        estado: Literal["confirmada", "recomendada", "pendiente"] = Field(description=parrafo("""
                 confirmada: la ha pedido el usuario; recomendada: la propone SpecLab; pendiente: falta decidirla
-            """)
-        )
+            """))
 
     class FuenteTecnica(BaseModel):
         fuente: str
